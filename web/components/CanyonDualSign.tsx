@@ -35,8 +35,9 @@ export function CanyonDualSign({
 
 export function homeMinutesLines(data: CanyonEstimate | undefined, name: string): [string, string, string] {
   if (!data?.segments) return [name, "— —", "UNAVAILABLE"];
+  if (data.verdict === "closed") return [name, "CLOSED", "CHECK UDOT BEFORE LEAVING"];
   const mins = Math.round(data.estimate_minutes ?? data.minutes_to_top ?? 0);
   const udot = data.segments.udot_top_min;
-  const sub = udot != null ? `TO ALTA · UDOT TOP ${udot} MIN` : "TO ALTA";
+  const sub = udot != null ? `TO ALBION GRILL · UDOT ${udot} MIN` : "TO ALBION GRILL";
   return [name, `${mins} MIN`, sub];
 }

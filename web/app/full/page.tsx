@@ -4,9 +4,9 @@ export default function FullTripLccPage() {
   return (
     <FullTripPage
       cfg={{
-        headLine: "HOME TO ALTA",
+        headLine: "HOME TO ALBION GRILL",
         udotSignTitle: "LITTLE COTTONWOOD",
-        destShort: "Alta",
+        destShort: "Albion Grill",
       }}
     />
   );

@@ -92,13 +92,11 @@ export async function fetchForecastPreview(body: {
   hours_ahead: number;
   udot_top_min?: number | null;
   sign_alerts: string[];
-  avg_camera_congestion?: number | null;
 }): Promise<Forecast3hPayload> {
   const payload = {
     hours_ahead: clampForecastHours(body.hours_ahead),
     udot_top_min: body.udot_top_min ?? null,
     sign_alerts: body.sign_alerts,
-    avg_camera_congestion: body.avg_camera_congestion ?? null,
   };
   const res = await fetch("/api/forecast", {
     method: "POST",

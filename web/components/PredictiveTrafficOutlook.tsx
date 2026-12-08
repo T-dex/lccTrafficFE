@@ -12,14 +12,6 @@ function signAlertsFromEstimate(d: CanyonEstimate): string[] {
   return Array.isArray(a) ? a.map((x) => String(x)) : [];
 }
 
-function avgCongestion(d: CanyonEstimate): number | null {
-  const cams = d.cameras;
-  if (!cams?.length) return null;
-  const vals = cams.map((c) => Number(c.congestion)).filter((n) => Number.isFinite(n));
-  if (!vals.length) return null;
-  return vals.reduce((a, b) => a + b, 0) / vals.length;
-}
-
 function weatherBits(w: { wind_mph?: number; temperature_f?: number | null; pop_percent?: number | null }) {
   const parts: string[] = [];
   if (w.temperature_f != null) parts.push(`${w.temperature_f}°F`);
@@ -50,7 +42,6 @@ export function PredictiveTrafficOutlook({ estimate }: { estimate: CanyonEstimat
       hours_ahead: hoursAhead,
       udot_top_min: estimate.segments?.udot_top_min ?? null,
       sign_alerts: signAlertsFromEstimate(estimate),
-      avg_camera_congestion: avgCongestion(estimate),
     })
       .then((data) => {
         if (cancelled || seq !== outlookFetchSeq) return;
@@ -81,7 +72,7 @@ export function PredictiveTrafficOutlook({ estimate }: { estimate: CanyonEstimat
         Predictive traffic alert
       </h2>
       <p className="forecast-sub">
-        Blends live UDOT sign and camera hints with NWS hourly weather (now vs. your target time) and typical
+        Blends the live UDOT sign with NWS hourly weather (now vs. your target time) and typical
         canyon traffic patterns.
       </p>
 

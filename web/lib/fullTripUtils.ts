@@ -9,6 +9,7 @@ export function fullTripSignState(data: CanyonEstimate): Exclude<SignVisualState
 }
 
 export function thresholdStatusLine(data: CanyonEstimate): string {
+  if (data.verdict === "closed") return "CANYON CLOSED OR HELD";
   const limit = data.threshold_minutes ?? 90;
   if (data.over_threshold) {
     const margin = Math.round(Math.abs(Number(data.margin_minutes) || 0));

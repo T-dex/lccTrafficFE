@@ -135,7 +135,7 @@ export function FullTripPage({ cfg }: { cfg: FullTripConfig }) {
       : data
         ? `FROM ${shortPlaceLabel(data.home?.label ?? "")}`
         : cfg.headLine;
-  const line2 = error ? "ERROR" : loading ? "···" : data ? `${Math.round(data.estimate_minutes ?? 0)} MIN` : "— —";
+  const line2 = error ? "ERROR" : loading ? "···" : data ? (data.verdict === "closed" ? "CLOSED" : `${Math.round(data.estimate_minutes ?? 0)} MIN`) : "— —";
   const line3 = error
     ? String(error)
         .slice(0, 40)
@@ -177,7 +177,7 @@ export function FullTripPage({ cfg }: { cfg: FullTripConfig }) {
             <div className="sign-bezel sign-bezel--small">
               <div className="sign-face sign-face--small">
                 <div className="sign-line sign-line--sm">{cfg.udotSignTitle}</div>
-                <div className="sign-line sign-line--sm sign-line--hero">CANYON TOP</div>
+                <div className="sign-line sign-line--sm sign-line--hero">ALBION GRILL</div>
                 <div className="sign-line sign-line--sm">{udotTop} MIN</div>
               </div>
             </div>
@@ -239,13 +239,15 @@ export function FullTripPage({ cfg }: { cfg: FullTripConfig }) {
                 <strong>From:</strong> {data.home?.label}
               </p>
               <ul>
-                <li>To canyon top: ~{data.minutes_to_top} min</li>
                 <li>
-                  Full trip to {cfg.destShort}: ~{Math.round(data.estimate_minutes ?? 0)} min
+                  Full trip to {cfg.destShort}:{" "}
+                  {data.verdict === "closed" ? "closed or held" : `~${Math.round(data.estimate_minutes ?? 0)} min`}
                 </li>
-                <li>Home → canyon mouth: ~{data.segments.home_to_canyon_mouth_min} min</li>
-                <li>UDOT canyon-top sign: {data.segments.udot_top_min ?? "—"} min</li>
-                <li>Camera adjustment: +{data.segments.camera_adjustment_min} min</li>
+                {data.breakdown?.map((r) => (
+                  <li key={r.why}>
+                    {r.why}: {r.minutes ? `${r.minutes} min` : "no time added"}
+                  </li>
+                ))}
                 {data.forecast_3h ? (
                   <li>
                     +3h outlook: <strong>{data.forecast_3h.label}</strong> (

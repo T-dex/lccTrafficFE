@@ -40,6 +40,7 @@ export interface CanyonEstimate {
   summary?: string;
   confidence?: string;
   method_note?: string;
+  breakdown?: { why: string; minutes: number }[];
   home?: HomeInfo;
   segments: SegmentBreakdown;
   signs?: Record<string, unknown>;

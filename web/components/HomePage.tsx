@@ -11,6 +11,7 @@ import type { CanyonEstimate } from "@/lib/types";
 import { shortPlaceLabel } from "@/lib/shortPlace";
 
 function trafficBackgroundClass(data: CanyonEstimate | undefined) {
+  if (data?.verdict === "closed") return "traffic-bg--bad";
   const canyonMinutes = data?.segments?.udot_top_min ?? data?.minutes_to_top;
   if (typeof canyonMinutes !== "number") return "traffic-bg--neutral";
   if (canyonMinutes < 40) return "traffic-bg--good";
@@ -156,7 +157,7 @@ export function HomePage() {
       <div className="page page--compact">
         <section className="sign-stage sign-stage--home" aria-labelledby="main-sign-label">
           <p id="main-sign-label" className="sr-only">
-            Estimated drive time from your address to Alta
+            Estimated drive time from your address to the Albion Grill
           </p>
           <CanyonDualSign
             prefix="lcc"
